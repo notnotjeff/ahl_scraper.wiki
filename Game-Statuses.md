@@ -1,4 +1,4 @@
-There are many types of statuses a game can have depending on its current state or if any problems arose to invalidate or change the status of the game (forfeit, COVID, etc). Games that need overriden statuses can be found in `game_object.rb` in the `IRREGULAR_GAMES` constant. Statuses that can be assertained from the game data are marked as `automatic`, while the ones that are manually overridden are marked `manual`.
+There are many types of statuses a game can have depending on its current state or if any problems arose to invalidate or change the status of the game (forfeit, COVID, etc). Games that need overriden statuses can be found in `resources/game.rb` in the `IRREGULAR_GAMES` constant. Statuses that can be assertained from the game data are marked as `automatic`, while the ones that are manually overridden are marked `manual`.
 
 | Status               | Type        | Description                                                                |
 | -------------------- | ----------- | -------------------------------------------------------------------------- |
