@@ -7,7 +7,7 @@ These games need alternative methods of scraping or manual fixtures to override.
 | [`1017021`](https://theahl.com/stats/game-center/1017021) | `54` | Justin Peters has 22 recorded shots against in the game file but on his profile page it says there were 23 shots against in this game | Just leaving it at 22 | | `YES` |
 | [`1013471`](https://theahl.com/stats/game-center/1013471) | `48` | Penalty taken by PRO Corey Kane is served by `null null` (id `0`) | Will need to be resolved by the user, scraper stays agnostic |  | `YES` |
 | [`1012347`](https://theahl.com/stats/game-center/1012347) | `46` | Listed total penalty minutes (30min/31min) for teams are higher than the actual penalty list shows (9min/4min) which means the total penalty minutes on the season for `HFD` and `BRI` do not align with the leagues website | Use penalty minute totals from penalties listed, assume the totals are a typo | | `YES` |
-| [`1001622`](https://theahl.com/stats/game-center/1001622) | `1` | The last goal of this game has 7 skaters against 6 | Ensure skater counts are above 3 and below 6 per side to avoid counting impossible states. Goal will still be counted as `AS` and `EN` situation but not as `7v6`. Since actual footage unavailable no way to confirm who actually was on ice | `STAT_OVERRIDE` | `YES` |
+| [`1001622`](https://theahl.com/stats/game-center/1001622) | `1` | The last goal of this game has 7 skaters against 6 | Scraper ensures skater counts are above 3 and below 6 per side to avoid counting impossible states. Goal will still be counted as `AS` and `EN` situations but not as `7v6`. Since actual footage unavailable no way to confirm who actually was on ice | `STAT_OVERRIDE` | `YES` |
 
 ### Broken Game Status Legend
 
