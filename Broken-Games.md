@@ -20,4 +20,5 @@ These games need alternative methods of scraping or manual fixtures to override.
 | `STATS_VOID`  | This game has invalid (or no) individual skater/goalie stats but the result for the team was counted.                                                                    |
 | `VOID`        | The game was not played or finished. Usually due to the fact the game was cancelled or rescheduled on another date                                                       |
 | `RESULT_VOID` | The game was not played or finished. Usually due to the fact the game was cancelled or rescheduled on another date, individual stats will be counted for skaters/goalies |
+| `STAT_OVERRIDE` | Manually override the statistic in question so it makes sense/is right |
 
