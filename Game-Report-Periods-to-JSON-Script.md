@@ -1,5 +1,7 @@
 Sometimes games have missing JSON penalty and/or scoring data (see [`1001050`](https://theahl.com/stats/game-center/1001050)) and you will need to create a manual JSON game file from the Game Report (see [`1001050`](https://lscluster.hockeytech.com/game_reports/official-game-report.php?client_code=ahl&game_id=1001050&lang_id=1)). Place the custom JSON file in the in the `fixed_games` folder and add its id to the `BROKEN_GAMES` array in `AhlScraper::GameDataFetcher` to override the call with your custom fixed JSON. 
 
+If you fix a game make sure to create a pull request to add the game to the gem to help others get accurate data.
+
 ## Code
 
 In order to easily create JSON data for a games scoring and penalties you can use the following Ruby script to generate period JSON data from the Game Report
