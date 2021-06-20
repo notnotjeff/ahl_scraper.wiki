@@ -48,9 +48,9 @@ PERIOD_INFO = {
 
 data = {
   periods: [
-    { goals: [], penalties: [] },
-    { goals: [], penalties: [] },
-    { goals: [], penalties: [] }
+    { info: PERIOD_INFO["1st"], stats: { homeGoals: "0", homeShots: "0", visitingGoals: "0", visitingShots: "0" }, goals: [], penalties: [] },
+    { info: PERIOD_INFO["2nd"], stats: { homeGoals: "0", homeShots: "0", visitingGoals: "0", visitingShots: "0" }, goals: [], penalties: [] },
+    { info: PERIOD_INFO["3rd"], stats: { homeGoals: "0", homeShots: "0", visitingGoals: "0", visitingShots: "0" }, goals: [], penalties: [] }
   ]
 }
 
@@ -58,10 +58,19 @@ document = Nokogiri::HTML(URI.parse("https://lscluster.hockeytech.com/game_repor
 
 penalty_rows = document.css("table")[13].css("tr")[2..-1].map { |pen| pen.css("td").map(&:text) }
 scoring_rows = document.css("table")[7].css("tr")[1..-1].map { |pen| pen.css("td").map(&:text) }
+visiting_shots, home_shots = document.css("table")[5].css("tr")[1..-1].map { |pen| pen.css("td").map(&:text) }.map { |team| team[1..-2] }
 
 # ADD OVERTIME PERIOD IF IT EXISTS
 overtime = penalty_rows.filter { |pen| pen[0] == "OT" }.any? || scoring_rows.filter { |goal| goal[2] == "OT" }.any? ? true : false
-data[:periods] << { goals: [], penalties: [] } if overtime
+data[:periods] << { info: PERIOD_INFO["OT"], stats: { homeGoals: "0", homeShots: "0", visitingGoals: "0", visitingShots: "0" }, goals: [], penalties: [] } if overtime
+
+# SHOTS
+visiting_shots.each.with_index do |shots, i|
+  data[:periods][i][:stats][:visitingShots] = shots.to_i.to_s
+end
+home_shots.each.with_index do |shots, i|
+  data[:periods][i][:stats][:homeShots] = shots.to_i.to_s
+end
 
 # PENALTIES
 penalty_rows.map do |row|
@@ -130,6 +139,14 @@ scoring_rows.map do |row|
   data[:periods][PERIOD_INFO[row[2]][:id].to_i - 1][:goals] << goal
 end
 
+# PERIOD GOAL TOTALS
+data[:periods].each do |period|
+  home_goal_count = period[:goals].filter { |goal| TEAM_HASH[goal[:team][:abbreviation]] == "H" }.length
+  visiting_goal_count = period[:goals].filter { |goal| TEAM_HASH[goal[:team][:abbreviation]] == "V" }.length
+  period[:stats][:homeGoals] = home_goal_count.to_s
+  period[:stats][:visitingGoals] = visiting_goal_count.to_s
+end
+
 File.write("#{game_id}_created_data.json", data.to_json)
 ```
 
@@ -147,6 +164,6 @@ There are a few things you'll still need to do manually:
   - isPowerPlay
   - isBench
   - ruleNumber
-  - servedBy
+  - servedBy (if different than takenBy)
 
 Some of these may be able to be automated but are not implemented yet.
