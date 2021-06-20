@@ -144,5 +144,9 @@ There are a few things you'll still need to do manually:
 
 - Penalties
   - game_penalty_id
-  - isPowerplay
+  - isPowerPlay
   - isBench
+  - ruleNumber
+  - servedBy
+
+Some of these may be able to be automated but are not implemented yet.
