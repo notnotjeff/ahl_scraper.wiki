@@ -168,6 +168,5 @@ There are a few things you'll still need to do manually:
   - isPowerPlay
   - isBench
   - ruleNumber
-  - servedBy (if different than takenBy)
 
 Some of these may be able to be automated but are not implemented yet.
