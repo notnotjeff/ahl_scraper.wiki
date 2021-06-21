@@ -21,7 +21,7 @@ require "nokogiri"
 require "open-uri"
 
 # CHOOSE GAME ID
-game_id = 1001050
+game_id = 1020527
 
 # GET JSON FOR ROSTER AND TEAM DATA
 GAME_JSON = JSON.parse(Nokogiri::HTML(URI.parse("http://lscluster.hockeytech.com/feed/index.php?feed=statviewfeed&view=gameSummary&game_id=#{game_id}&key=50c2cd9b5e18e390&site_id=1&client_code=ahl&lang=en&league_id=&callback=json").open).text[5..-2], symbolize_names: true)
@@ -76,8 +76,10 @@ end
 
 # PENALTIES
 penalty_rows.map do |row|
-  first, last = row[2].split(" ")
-  player_data = ROSTERS[row[1]].find { |player| player[:firstName][0] == first[0] && player[:lastName] == last }
+  served_first, served_last = row[2].scan(/Served by(.*)/)&.dig(0, 0)&.strip&.split(" ")
+  first, last = served_last ? row[2].scan(/(.*)Served by/)&.dig(0, 0)&.strip&.split(" ") : row[2].split(" ")
+  taken_player_data = last ? ROSTERS[row[1]].find { |player| player[:firstName][0] == first[0] && player[:lastName] == last } : nil
+  served_player_data = served_last ? ROSTERS[row[1]].find { |player| player[:firstName][0] == served_first[0] && player[:lastName] == served_last } : nil
 
   penalty = {
     game_penalty_id: nil,
@@ -87,8 +89,8 @@ penalty_rows.map do |row|
     minutes: row[3].split(".")[0].to_i,
     description: row[4].strip,
     ruleNumber: "",
-    takenBy: player_data,
-    servedBy: player_data,
+    takenBy: taken_player_data,
+    servedBy: served_player_data || taken_player_data,
     isPowerPlay: true,
     isBench: false
   }
