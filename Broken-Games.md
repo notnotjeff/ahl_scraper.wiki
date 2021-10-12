@@ -10,6 +10,7 @@ These games need alternative methods of scraping or manual fixtures to override.
 | [`1012347`](https://theahl.com/stats/game-center/1012347) | `46` | Listed total penalty minutes (30min/31min) for teams are higher than the actual penalty list shows (9min/4min) which means the total penalty minutes on the season for `HFD` and `BRI` do not align with the leagues website | Use penalty minute totals from penalties listed, assume the totals are a typo | | `YES` |
 | [`1001622`](https://theahl.com/stats/game-center/1001622) | `1` | The last goal of this game has 7 skaters against 6 | Scraper ensures skater counts are above 3 and below 6 per side to avoid counting impossible states. Goal will still be counted as `AS` and `EN` situations but not as `7v6`. Since actual footage unavailable no way to confirm who actually was on ice | `STAT_OVERRIDE` | `YES` |
 | [`1001050`](https://theahl.com/stats/game-center/1001050) | `1` | Penalties and goals for the 2nd and 3rd period are missing from the game-center JSON | All penalties and goals are found in the [game report](https://lscluster.hockeytech.com/game_reports/official-game-report.php?client_code=ahl&game_id=1001050&lang_id=1) | `JSON` | `YES` |
+| [`1003351`](https://theahl.com/stats/game-center/1003351) | `10` | Craig Anderson's statline is missing one goal (and shot) | Updated statline manually to reflect actual goals against | `JSON` | `YES` |
 
 ### Broken Game Status Legend
 
